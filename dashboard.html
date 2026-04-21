@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsurancePro | Creative Dashboard</title>
+    <style>
+        /* --- MODERN RESET & THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        
+        body {
+            background: #0f172a; /* Deep Midnight Blue */
+            color: #f8fafc;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR DESIGN --- */
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar h1 {
+            color: #38bdf8;
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .nav-links { list-style: none; }
+        .nav-links li { margin-bottom: 15px; }
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            box-shadow: inset 4px 0 0 #38bdf8;
+        }
+
+        /* --- MAIN AREA --- */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.05), transparent),
+                        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            overflow-y: auto;
+        }
+
+        header { margin-bottom: 40px; }
+        header h2 { font-size: 2rem; font-weight: 300; }
+        header span { color: #38bdf8; font-weight: 700; }
+
+        /* --- CREATIVE STATS CARDS --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 24px;
+            transition: 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .stat-card h3 { color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 15px; }
+        .stat-card .number { font-size: 2.2rem; font-weight: 700; color: #f8fafc; }
+
+        /* --- NEW CREATIVE SECTIONS --- */
+        .dashboard-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        /* Activity List */
+        .activity-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-item:last-child { border: none; }
+
+        .status-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            margin-right: 15px; background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* Quick Action Grid */
+        .action-panel { display: flex; flex-direction: column; gap: 15px; }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+            border: none; padding: 20px; border-radius: 16px;
+            color: white; font-weight: bold; cursor: pointer;
+            transition: 0.3s; text-align: center; text-decoration: none;
+        }
+
+        .action-btn:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h1>INSUREPRO</h1>
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+            <li><a href="New entry.html">📝 New Entry</a></li>
+            <li><a href="record.html">📊 Records</a></li>
+            <li><a href="login.html" style="color: #f43f5e; margin-top: 50px; display: block;">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h2>Welcome back, <span>Agent Smith</span></h2>
+            <p style="color: #64748b;">System fully operational | April 21, 2026</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Policies</h3>
+                <p class="number">124</p>
+            </div>
+            <div class="stat-card">
+                <h3>Daily Premium</h3>
+                <p class="number">$12,450</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Tasks</h3>
+                <p class="number">08</p>
+            </div>
+        </div>
+
+        <div class="dashboard-row">
+            
+            <div class="activity-panel">
+                <h3 style="margin-bottom: 20px; color: #38bdf8;">Recent Customer Activity</h3>
+                <div class="activity-item">
+                    <div class="status-dot"></div>
+                    <div>
+                        <p><strong>New Policy Issued</strong> - Life Shield Plus</p>
+                        <small style="color: #64748b;">Customer: John Wick | 2 mins ago</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="status-dot" style="background: #fbbf24; box-shadow: 0 0 10px #fbbf24;"></div>
+                    <div>
+                        <p><strong>Premium Payment Pending</strong> - Vehicle Cover</p>
+                        <small style="color: #64748b;">Customer: Sarah Connor | 1 hour ago</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="status-dot"></div>
+                    <div>
+                        <p><strong>Claim Approved</strong> - Medical Pro</p>
+                        <small style="color: #64748b;">Customer: Bruce Wayne | 3 hours ago</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-panel">
+                <h3 style="margin-bottom: 5px;">Quick Actions</h3>
+                <a href="entry.html" class="action-btn">Add New Customer</a>
+                <button class="action-btn" style="background: #334155;">Download Reports</button>
+                <button class="action-btn" style="background: #1e293b; border: 1px solid #38bdf8;">System Settings</button>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

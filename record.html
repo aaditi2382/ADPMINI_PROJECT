@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Records | InsurancePro</title>
+    <style>
+        /* --- CORE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h1 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 50px; text-align: center; font-weight: 800; }
+
+        .nav-links { list-style: none; }
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.05), transparent);
+            overflow-y: auto;
+        }
+
+        /* Search Bar */
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 30px;
+            outline: none;
+        }
+
+        /* Table Styling */
+        .table-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: #38bdf8;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status.active { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .status.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h1>INSUREPRO</h1>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="New entry.html">📝 New Entry</a></li>
+            <li><a href="record.html" class="active">📊 Records</a></li>
+            <li><a href="login.html" style="color: #f43f5e; margin-top: 50px;">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h2>Insurance <span>Database Records</span></h2>
+            <p style="color: #64748b; margin-bottom: 20px;">Manage and filter through all existing policies.</p>
+        </header>
+
+        <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search by name or policy...">
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client Name</th>
+                        <th>Policy Type</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="recordTable">
+                    <tr>
+                        <td>John Wick</td>
+                        <td>Life Shield Plus</td>
+                        <td>$2,500</td>
+                        <td><span class="status active">Active</span></td>
+                        <td>2026-04-20</td>
+                    </tr>
+                    <tr>
+                        <td>Sarah Connor</td>
+                        <td>Vehicle Cover</td>
+                        <td>$850</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>2026-04-21</td>
+                    </tr>
+                    <tr>
+                        <td>Bruce Wayne</td>
+                        <td>Medical Pro</td>
+                        <td>$5,000</td>
+                        <td><span class="status active">Active</span></td>
+                        <td>2026-04-18</td>
+                    </tr>
+                    <tr>
+                        <td>Ellen Ripley</td>
+                        <td>Life Shield Plus</td>
+                        <td>$3,200</td>
+                        <td><span class="status active">Active</span></td>
+                        <td>2026-04-15</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // JavaScript for Real-Time Search Filtering
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#recordTable tr');
+
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
